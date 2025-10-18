@@ -1,0 +1,73 @@
+/* macOS-inspired WebOS Styles */
+:root{--fg:#111213;--bg:#f5f5f7;--glass:#ffffffcc;--glass-dark:#111213b3;--accent:#0a84ff;--shadow:0 10px 30px rgba(0,0,0,.25);--border:rgba(0,0,0,.1);--win:#fff;--win-dark:#1c1c1e;--fg-muted:#3a3a3c}
+:root.dark{--fg:#f2f2f7;--bg:#0c0c0d;--glass:#1c1c1eb3;--accent:#0a84ff;--border:rgba(255,255,255,.08);--win:#1c1c1e;--win-dark:#000}
+*{box-sizing:border-box}
+html,body,#desktop{height:100%}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:14px/1.4 Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol}
+button,input,select,textarea{font:inherit;color:inherit}
+
+.menubar{position:fixed;inset:0 0 auto 0;height:28px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:saturate(180%) blur(20px);background:var(--glass);border-bottom:1px solid var(--border);padding:0 8px;z-index:1000}
+.menubar .menu-start{display:flex;gap:8px;align-items:center}
+.menubar .menu-apple{width:24px;height:24px;border:none;background:none;font-size:18px;line-height:24px;border-radius:6px;cursor:pointer}
+.menubar .menu-apple:hover{background:rgba(0,0,0,.06)}
+.menubar .menu-items button{border:none;background:none;padding:4px 8px;border-radius:6px;color:var(--fg-muted);cursor:pointer}
+.menubar .menu-items button:hover{background:rgba(0,0,0,.06);color:var(--fg)}
+.menubar .menu-center{font-weight:600}
+.menubar .menu-end{display:flex;gap:12px;align-items:center;color:var(--fg-muted)}
+
+.stage{position:fixed;inset:28px 0 72px 0;background:linear-gradient(180deg,rgba(0,0,0,.03),transparent 40%), radial-gradient(1200px 600px at 80% 0%, rgba(10,132,255,.07), transparent 60%)}
+
+.dock{position:fixed;inset:auto 0 10px 0;display:flex;justify-content:center;gap:12px;padding:8px 14px;backdrop-filter:saturate(180%) blur(18px);background:var(--glass);border:1px solid var(--border);border-radius:16px;margin:auto;width:max-content;box-shadow:var(--shadow);z-index:1000}
+.dock .dock-item{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.3));color:#111;font-size:26px;border:1px solid var(--border);cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+:root.dark .dock .dock-item{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#f2f2f7}
+.dock .dock-item:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.dock .dock-item.active{outline:2px solid var(--accent)}
+.dock .dock-label{position:absolute;bottom:70px;padding:6px 8px;background:var(--glass);border:1px solid var(--border);border-radius:8px;white-space:nowrap;box-shadow:var(--shadow);font-size:12px}
+
+.window{position:absolute;min-width:320px;min-height:220px;background:var(--win);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+:root.dark .window{background:var(--win);}
+.window .titlebar{height:32px;display:flex;align-items:center;gap:8px;padding:0 10px;backdrop-filter:saturate(180%) blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.3));border-bottom:1px solid var(--border);user-select:none;cursor:move}
+:root.dark .window .titlebar{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03))}
+.window .traffic{display:flex;gap:8px;margin-right:6px}
+.window .traffic button{width:12px;height:12px;border-radius:50%;border:none}
+.window .traffic .close{background:#ff5f57}
+.window .traffic .min{background:#febc2e}
+.window .traffic .max{background:#28c840}
+.window .title{font-weight:600;font-size:13px;flex:1;text-align:center;color:var(--fg-muted)}
+.window .content{position:absolute;inset:32px 0 0 0;overflow:auto;padding:12px}
+
+.window.maximized{left:8px !important; top:36px !important; right:8px !important; bottom:82px !important; width:auto !important; height:auto !important}
+
+.app-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.app-card{border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--win);display:flex;gap:10px;align-items:center}
+.app-icon{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:20px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.3));border:1px solid var(--border)}
+
+/* App specific minimal styles */
+.calc{display:grid;grid-template-columns:repeat(4,56px);gap:8px;justify-content:center}
+.calc .display{grid-column:1/-1;height:44px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:16px;background:var(--bg)}
+.calc button{height:44px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.5));cursor:pointer}
+:root.dark .calc button{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03))}
+
+.notepad{display:flex;flex-direction:column;gap:8px;height:100%}
+.notepad .toolbar{display:flex;gap:8px}
+.notepad textarea{flex:1;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--bg);resize:none}
+
+.explorer{display:flex;gap:12px;height:100%}
+.explorer .sidebar{width:180px;border-right:1px solid var(--border);padding-right:10px}
+.explorer .main{flex:1;display:flex;flex-direction:column}
+.explorer .crumbs{font-size:12px;color:var(--fg-muted);margin-bottom:8px}
+.explorer .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.explorer .item{border:1px dashed var(--border);border-radius:10px;padding:10px;cursor:pointer}
+
+.terminal{height:100%;display:flex;flex-direction:column;background:var(--bg);border-radius:8px}
+.terminal .screen{flex:1;padding:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+.terminal .prompt{display:flex;border-top:1px solid var(--border)}
+.terminal .prompt input{flex:1;border:none;padding:10px;background:transparent;outline:none}
+
+.settings{display:grid;grid-template-columns:220px 1fr;gap:12px;height:100%}
+.settings .nav{border-right:1px solid var(--border)}
+.settings .panel{padding:6px}
+
+/* Utility */
+.hidden{display:none !important}
+.center{display:grid;place-items:center}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebOS - macOS Inspired</title>
+    <meta name="theme-color" content="#1c1c1e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="desktop" class="desktop">
+      <header id="menubar" class="menubar">
+        <div class="menu-start">
+          <button class="menu-apple" id="apple-menu" title="System"></button>
+          <nav class="menu-items" id="menu-items">
+            <button data-menu="file">File</button>
+            <button data-menu="edit">Edit</button>
+            <button data-menu="view">View</button>
+            <button data-menu="go">Go</button>
+            <button data-menu="window">Window</button>
+            <button data-menu="help">Help</button>
+          </nav>
+        </div>
+        <div class="menu-center" id="active-app-title">WebOS</div>
+        <div class="menu-end">
+          <span id="menu-status"></span>
+          <span id="menu-clock"></span>
+        </div>
+      </header>
+
+      <main id="stage" class="stage" aria-label="desktop background" tabindex="-1"></main>
+
+      <footer id="dock" class="dock" role="toolbar" aria-label="Dock"></footer>
+    </div>
+
+    <noscript>This WebOS requires JavaScript to run.</noscript>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
